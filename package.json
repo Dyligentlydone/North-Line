@@ -1,0 +1,12 @@
+{
+  "name": "northline-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "North Line Property Services — website + admin (Node + SQLite, zero deps)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
