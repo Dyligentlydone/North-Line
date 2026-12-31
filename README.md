@@ -39,17 +39,23 @@ Leads inbox automatically while the server runs. If the server isn't
 reachable (e.g. site deployed somewhere without Node), the form falls back
 to opening the visitor's texting app pre-filled to (616) 730-8315.
 
-## Deploying for real
+## Deploying for real (Railway)
 
-- The server serves the site **and** the API — deploy the whole folder to
-  any VPS / small host (Railway, Fly.io, a $5 droplet) and run `node server.js`.
-- The database is a single file at `data/northline.db` — back it up by
-  copying it. Keep `data/` writable and persistent.
-- The admin cookie is currently `SameSite=Lax` without `Secure`, so it's
-  fine on `localhost`, but in production serve behind HTTPS (e.g. Caddy or
-  nginx terminating TLS) and add `Secure` to the `Set-Cookie` strings in
-  `server.js`.
-- `PORT` env var overrides the default `8630`.
+- Push to GitHub → Railway deploys the repo automatically (`npm start`).
+  The `PORT` env var is read automatically.
+- **Add a Railway Volume for the database** — the SQLite db holds leads,
+  quotes, jobs and the admin password, and Railway's filesystem resets on
+  every redeploy. Mount the volume at `/data` and set env `DATA_DIR=/data`.
+- The admin session cookie gets `Secure` automatically when the request
+  arrives over HTTPS (Railway's proxy sets `x-forwarded-proto`).
+- First visit to `/admin` on production shows "Set your password" — the
+  password lives in the db on the volume, so it survives deploys.
+- Connect `northlinepropertyservice.com` in Railway → Networking → Custom
+  Domain, then update the DNS records it gives you. Canonical/OG/JSON-LD
+  already point at that domain.
+
+On any other host: the database is a single file at `$DATA_DIR/northline.db`
+(default `./data/`) — back it up by copying it, and serve behind HTTPS.
 
 ## Structure
 

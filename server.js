@@ -36,6 +36,7 @@ const checkPass = (pw, stored) => {
   if (!salt || !h) return false;
   return crypto.timingSafeEqual(crypto.scryptSync(pw, salt, 64), Buffer.from(h, 'hex'));
 };
+const secureFlag = req => req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
 const newSession = () => {
   const token = crypto.randomBytes(32).toString('hex');
   q("INSERT INTO sessions (token, expires_at) VALUES (?, datetime('now', ?))").run(token, `+${SESSION_DAYS} days`);
@@ -94,7 +95,7 @@ const routes = {
     const token = newSession();
     res.writeHead(200, {
       'Content-Type': 'application/json',
-      'Set-Cookie': `nl_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 86400}`,
+      'Set-Cookie': `nl_admin=${token}; HttpOnly; SameSite=Lax${secureFlag(req)}; Path=/; Max-Age=${SESSION_DAYS * 86400}`,
     });
     res.end('{"ok":true}');
   },
@@ -106,7 +107,7 @@ const routes = {
     const token = newSession();
     res.writeHead(200, {
       'Content-Type': 'application/json',
-      'Set-Cookie': `nl_admin=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 86400}`,
+      'Set-Cookie': `nl_admin=${token}; HttpOnly; SameSite=Lax${secureFlag(req)}; Path=/; Max-Age=${SESSION_DAYS * 86400}`,
     });
     res.end('{"ok":true}');
   },
