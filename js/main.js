@@ -172,6 +172,10 @@
     });
     return ok;
   };
+  // Pre-select the service when arriving from a service page (?svc=…)
+  const svcParam = new URLSearchParams(location.search).get('svc');
+  if (svcParam) $('#f-svc').value = svcParam;
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!valid()) return;

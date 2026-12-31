@@ -62,6 +62,12 @@ js/main.js          Vanilla JS: reveals, counters, hover previews,
 server.js           Node http server: static files, JSON API, scrypt
                     auth + session cookie, rate-limited lead intake
 db.js               node:sqlite schema + price-book seed
+services/           One static page per service (SEO landing pages)
+services-data.js    All service page copy — edit here
+build-services.js   Regenerator: `node build-services.js` rewrites services/
+css/service.css     Service-page styles (extends the site design system)
+js/service.js       Service-page JS (header/menu/reveals — lighter than main.js)
+sitemap.xml         All pages for search engines (robots.txt points to it)
 admin/index.html    Admin SPA shell (login/setup screens + sidebar app)
 admin/admin.css     Admin styles (same brand tokens)
 admin/admin.js      Admin app — hash-routed views, zero deps
@@ -74,7 +80,9 @@ favicon.svg/.ico    Picket-mark icon
 
 ## Editing content
 
-- **Services**: `.svc-list` rows in `index.html` (name + one-liner + hover photo via `data-img`)
+- **Service pages**: edit `services-data.js`, then run `node build-services.js` —
+  the 11 static pages in `services/` regenerate with the shared shell
+- **Services list on homepage**: `.svc-list` rows in `index.html`
 - **Reviews**: `.rev-card` blocks — real quotes from Google/Facebook
 - **Towns**: `.town-list`
 - **FAQ**: `<details class="qa">` blocks
