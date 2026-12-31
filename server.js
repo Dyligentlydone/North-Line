@@ -62,7 +62,8 @@ const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript
 const serveStatic = (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p === '/') p = '/index.html';
-  if (p === '/admin' || p === '/admin/') p = '/admin/index.html';
+  if (p === '/admin') { res.writeHead(301, { Location: '/admin/' }); return res.end(); }
+  if (p === '/admin/') p = '/admin/index.html';
   const file = path.normalize(path.join(ROOT, p));
   const blocked = !file.startsWith(ROOT) || file.startsWith(path.join(ROOT, 'data')) ||
     /(^|\/)(server\.js|db\.js|package(-lock)?\.json|\.|_)/.test(file.slice(ROOT.length));
